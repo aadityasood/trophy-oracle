@@ -5,11 +5,13 @@
   "decisionId": "act-2-phantom-entry-recovery",
   "route": {
     "id": "return-for-last-judge",
-    "label": "Return for the Last Judge encounter during Act 2 after the Phantom entry.",
+    "label": "Return via the documented conventional route for the Last Judge encounter during Act 2 after the Phantom entry (with Needolin and five Bellshrines confirmed; inside-Citadel access is unverified and outside this route).",
     "conditions": [
       { "fact": "act-2-confirmed", "equals": true },
       { "fact": "phantom-entry-confirmed", "equals": true },
-      { "fact": "grand-gate-open", "equals": false }
+      { "fact": "grand-gate-open", "equals": false },
+      { "fact": "needolin-acquired", "equals": true },
+      { "fact": "five-bellshrines-rung", "equals": true }
     ],
     "support": ["later-return"]
   }

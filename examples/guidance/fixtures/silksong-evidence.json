@@ -1,5 +1,5 @@
 {
-  "revision": "silksong-phantom-return-example-1",
+  "revision": "silksong-phantom-return-example-3",
   "release": {
     "id": "hollow-knight-silksong-ps5",
     "title": "Hollow Knight: Silksong",
@@ -10,7 +10,7 @@
   "records": [
     {
       "id": "later-return",
-      "revision": "return-r1",
+      "revision": "return-r2",
       "kind": "route-support",
       "status": "written-source-support",
       "release": "hollow-knight-silksong-ps5",
@@ -19,31 +19,48 @@
       "conditions": [
         { "fact": "act-2-confirmed", "equals": true },
         { "fact": "phantom-entry-confirmed", "equals": true },
-        { "fact": "grand-gate-open", "equals": false }
+        { "fact": "grand-gate-open", "equals": false },
+        { "fact": "needolin-acquired", "equals": true },
+        { "fact": "five-bellshrines-rung", "equals": true }
       ],
-      "references": ["return-guide"]
+      "references": ["return-guide", "grand-gate-wiki", "patch-3-notes"]
     },
     {
       "id": "caravan-dependency",
-      "revision": "caravan-r1",
+      "revision": "caravan-r2",
       "kind": "context-note",
       "status": "written-source-support",
       "release": "hollow-knight-silksong-ps5",
       "decision": "act-2-phantom-entry-recovery",
-      "message": "Opening the Grand Gate is still a requirement for the Flea Caravan's later move. That does not establish how to get back to the gate.",
-      "references": ["caravan-wiki"]
+      "message": "Opening the Grand Gate is a requirement for the Flea Caravan's documented move to the Blasted Steps, though it is not sufficient by itself. This note does not establish how to get back to the gate.",
+      "references": ["caravan-wiki", "mooshka-wiki"]
     }
   ],
   "sources": {
     "return-guide": {
       "url": "https://finalunlock.app/g/silksong",
-      "section": "Judge: return during Act 2 after the Phantom entry",
-      "use": "human-reference-only: written account of return access, not exact PS5 build evidence"
+      "section": "Judge: return during Act 2 after the Phantom entry (Needolin and five Bellshrines)",
+      "use": "human-reference-only: written account of the documented conventional return route; inside-Citadel access is unverified; not exact PS5 build evidence"
+    },
+    "grand-gate-wiki": {
+      "url": "https://hollowknight.wiki/w/Grand_Gate",
+      "section": "Grand Gate requirements for the documented approach",
+      "use": "human-reference-only: written reference supporting Grand Gate prerequisites; not exact PS5 build evidence"
+    },
+    "patch-3-notes": {
+      "url": "https://www.teamcherry.com.au/blog/silksong-patch-3",
+      "section": "Visiting the Citadel with inactive Bellshrines",
+      "use": "human-reference-only: official note showing Citadel entry alone does not establish five active Bellshrines; not exact PS5 build evidence"
     },
     "caravan-wiki": {
       "url": "https://hollowknight.wiki/w/Flea_Caravan#Locations",
-      "section": "Caravan move requires the opened Grand Gate",
-      "use": "human-reference-only: gate requirement, not return-route evidence"
+      "section": "Blasted Steps move requires the opened Grand Gate (not sufficient alone)",
+      "use": "human-reference-only: Caravan move requirement, not return-route evidence"
+    },
+    "mooshka-wiki": {
+      "url": "https://hollowknight.wiki/w/Mooshka",
+      "section": "Caravan progression reference for the Blasted Steps move",
+      "use": "human-reference-only: Caravan move context, not return-route evidence"
     }
   }
 }

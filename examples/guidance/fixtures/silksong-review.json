@@ -1,10 +1,10 @@
 {
   "mode": "simulated-maintainer-review",
   "disposition": "admit-for-offline-example",
-  "draftSha256": { "lf": "13907c65e0111f4f3bd9f3c37231d885e3c13fb1bdb1f62320760899c1de9adc", "crlf": "d3ead48a3d5a91f9cfe81345fe4b048a1185bacb8f6f5da8d7dfe1840fe1bc8c" },
+  "draftSha256": { "lf": "398be6770b50d1fde969d6604381add40acc252f84d2c2aa912ae567244c650b", "crlf": "248c156e589acf78d73ca0b47dbfc4f573a256770f1970788cf802a0235b2729" },
   "recordPins": {
-    "later-return": "674b197f099a13f540ea9c6888b5ad270c0c0a301419c6cb2783fbf250115901",
-    "caravan-dependency": "a49f7806bb6e97425087278245adb95561697ae5178c7ffc3544bc857830d389"
+    "later-return": "a595bc524f5ebfbbc5dcaf6efbdbcb1e3953450ec545f8cbdbb8bef9fcf0661a",
+    "caravan-dependency": "5df45d39f933c31d85d37fea224ae6727f9e6c40058dcc67e34e144b20e19b92"
   },
   "note": "Simulated baseline receipt for this offline example only; digests prove neither factual accuracy nor authenticated approval."
 }
