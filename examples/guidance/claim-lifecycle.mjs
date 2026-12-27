@@ -81,8 +81,20 @@ const state = {
     'act-2-confirmed': true,
     'phantom-entry-confirmed': true,
     'grand-gate-open': false,
+    'needolin-acquired': true,
+    'five-bellshrines-rung': true,
   },
 };
+
+function withoutFact(fact) {
+  const facts = { ...state.facts };
+  delete facts[fact];
+  return facts;
+}
+
+function withFact(fact, value) {
+  return { ...state.facts, [fact]: value };
+}
 
 const expectedRouteId = 'return-for-last-judge';
 const expectedLabel = draft.route.label;
@@ -105,8 +117,38 @@ const cases = [
     title: 'Simulated review on current evidence',
     expected: { outcome: 'eligible', routeId: expectedRouteId, recommendation: expectedLabel, independentNote: expectedNote },
   },
+  {
+    title: 'Bellshrine confirmation absent',
+    state: { runId: request.runId, facts: withoutFact('five-bellshrines-rung') },
+    expected: { outcome: 'conditional', routeId: null, recommendation: null, independentNote: expectedNote },
+  },
+  {
+    title: 'Bellshrines explicitly incomplete',
+    state: { runId: request.runId, facts: withFact('five-bellshrines-rung', false) },
+    expected: { outcome: 'blocked', routeId: null, recommendation: null, independentNote: expectedNote },
+  },
+  {
+    title: 'Needolin confirmation absent',
+    state: { runId: request.runId, facts: withoutFact('needolin-acquired') },
+    expected: { outcome: 'conditional', routeId: null, recommendation: null, independentNote: expectedNote },
+  },
+  {
+    title: 'Needolin explicitly unavailable',
+    state: { runId: request.runId, facts: withFact('needolin-acquired', false) },
+    expected: { outcome: 'blocked', routeId: null, recommendation: null, independentNote: expectedNote },
+  },
+  {
+    title: 'Bellshrine confirmation only on another save',
+    state: {
+      runs: {
+        [request.runId]: withoutFact('five-bellshrines-rung'),
+        'other-save': { 'five-bellshrines-rung': true },
+      },
+    },
+    expected: { outcome: 'conditional', routeId: null, recommendation: null, independentNote: expectedNote },
+  },
   { title: 'Return evidence withdrawn; same save state', evidence: revise('later-return', { status: 'withdrawn' }), expected: { outcome: 'unsupported', routeId: null, recommendation: null, independentNote: expectedNote } },
-  { title: 'Return evidence revised but still listed', evidence: revise('later-return', { revision: 'return-r2' }), expected: { outcome: 'unsupported', routeId: null, recommendation: null, independentNote: expectedNote } },
+  { title: 'Return evidence revised but still listed', evidence: revise('later-return', { revision: 'return-r3' }), expected: { outcome: 'unsupported', routeId: null, recommendation: null, independentNote: expectedNote } },
   {
     title: 'Referenced source locator changed without a revision bump',
     evidence: {
@@ -114,6 +156,17 @@ const cases = [
       sources: {
         ...catalog.sources,
         'return-guide': { ...catalog.sources['return-guide'], section: 'Changed locator' },
+      },
+    },
+    expected: { outcome: 'unsupported', routeId: null, recommendation: null, independentNote: expectedNote },
+  },
+  {
+    title: 'Secondary supporting source changed without a revision bump',
+    evidence: {
+      ...catalog,
+      sources: {
+        ...catalog.sources,
+        'patch-3-notes': { ...catalog.sources['patch-3-notes'], section: 'Changed note locator' },
       },
     },
     expected: { outcome: 'unsupported', routeId: null, recommendation: null, independentNote: expectedNote },
@@ -163,8 +216,8 @@ for (const test of cases) {
 // Silent in-memory controls: LF/CRLF baseline byte pins and one-byte valid JSON drift.
 const draftLf = Buffer.from(draftBytes.toString('utf8').replace(/\r\n/g, '\n'));
 const draftCrlf = Buffer.from(draftLf.toString('utf8').replace(/\n/g, '\r\n'));
-assert.equal(draftLf.length, 527);
-assert.equal(draftCrlf.length, 543);
+assert.equal(draftLf.length, 786);
+assert.equal(draftCrlf.length, 804);
 const oneByteDraft = Buffer.from(draftLf);
 const labelPos = oneByteDraft.indexOf('"Return');
 assert.ok(labelPos >= 0);
@@ -177,5 +230,5 @@ assert.deepEqual(inspect(draftLf, catalog, review, request, state), eligible, 'L
 assert.deepEqual(inspect(draftCrlf, catalog, review, request, state), eligible, 'CRLF baseline control');
 assert.deepEqual(inspect(oneByteDraft, catalog, review, request, state),
   { outcome: 'unreviewed', routeId: null, recommendation: null, independentNote: null }, 'One-byte drift control');
-console.log(`Summary: ${cases.length} cases passed. Missing return evidence is not evidence to restart.`);
+console.log(`Summary: ${cases.length} cases passed. Missing or blocked prerequisites apply only to this documented route, not a lockout or restart.`);
 console.log('Digests check drift only; they prove neither factual accuracy nor authenticated approval.');
