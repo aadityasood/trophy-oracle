@@ -1,0 +1,46 @@
+{
+  "revision": "ps5-silksong-gate-preview-1",
+  "status": "written-source-example",
+  "release": {
+    "id": "hollow-knight-silksong-ps5",
+    "title": "Hollow Knight: Silksong",
+    "platform": "PS5",
+    "buildCoverage": "not-established"
+  },
+  "decision": {
+    "id": "gate-01"
+  },
+  "routes": [
+    {
+      "id": "warning-01",
+      "label": "Pause before this choice if you want to keep earlier options open. It can close them on this save.",
+      "conditions": [{ "fact": "at-checked-choice", "equals": true }],
+      "support": ["warning-evidence-01"]
+    }
+  ],
+  "support": [
+    {
+      "id": "warning-evidence-01",
+      "release": "hollow-knight-silksong-ps5",
+      "decision": "gate-01",
+      "route": "warning-01",
+      "conditions": [{ "fact": "at-checked-choice", "equals": true }],
+      "status": "written-source-support",
+      "references": ["game-rule-01", "game-rule-02", "platform-list-01"]
+    }
+  ],
+  "sources": {
+    "game-rule-01": {
+      "url": "https://hollowknight.wiki/w/Silk_and_Soul#The_Soul_Snare",
+      "use": "human-reference-only: choice and consequence"
+    },
+    "game-rule-02": {
+      "url": "https://hollowknight.wiki/w/Endings_%28Silksong%29",
+      "use": "human-reference-only: save behavior after the choice"
+    },
+    "platform-list-01": {
+      "url": "https://www.exophase.com/game/hollow-knight-silksong-psn/trophies/",
+      "use": "human-reference-only: affected outcomes on the PS5 list"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "revision": "silksong-phantom-return-example-1",
+  "release": {
+    "id": "hollow-knight-silksong-ps5",
+    "title": "Hollow Knight: Silksong",
+    "platform": "PS5",
+    "buildCoverage": "not-established"
+  },
+  "decision": { "id": "act-2-phantom-entry-recovery" },
+  "records": [
+    {
+      "id": "later-return",
+      "revision": "return-r1",
+      "kind": "route-support",
+      "status": "written-source-support",
+      "release": "hollow-knight-silksong-ps5",
+      "decision": "act-2-phantom-entry-recovery",
+      "route": "return-for-last-judge",
+      "conditions": [
+        { "fact": "act-2-confirmed", "equals": true },
+        { "fact": "phantom-entry-confirmed", "equals": true },
+        { "fact": "grand-gate-open", "equals": false }
+      ],
+      "references": ["return-guide"]
+    },
+    {
+      "id": "caravan-dependency",
+      "revision": "caravan-r1",
+      "kind": "context-note",
+      "status": "written-source-support",
+      "release": "hollow-knight-silksong-ps5",
+      "decision": "act-2-phantom-entry-recovery",
+      "message": "Opening the Grand Gate is still a requirement for the Flea Caravan's later move. That does not establish how to get back to the gate.",
+      "references": ["caravan-wiki"]
+    }
+  ],
+  "sources": {
+    "return-guide": {
+      "url": "https://finalunlock.app/g/silksong",
+      "section": "Judge: return during Act 2 after the Phantom entry",
+      "use": "human-reference-only: written account of return access, not exact PS5 build evidence"
+    },
+    "caravan-wiki": {
+      "url": "https://hollowknight.wiki/w/Flea_Caravan#Locations",
+      "section": "Caravan move requires the opened Grand Gate",
+      "use": "human-reference-only: gate requirement, not return-route evidence"
+    }
+  }
+}
