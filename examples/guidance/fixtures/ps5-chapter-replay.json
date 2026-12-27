@@ -1,0 +1,62 @@
+{
+  "revision": "ps5-chapter-replay-written-preview-1",
+  "status": "written-source-example",
+  "release": {
+    "id": "the-last-of-us-part-i-ps5",
+    "title": "The Last of Us Part I",
+    "platform": "PS5",
+    "buildCoverage": "not-established"
+  },
+  "decision": {
+    "id": "recover-note-to-brother",
+    "from": "Completed main-story save context",
+    "destination": "Note to Brother artifact in Beyond the Wall"
+  },
+  "routes": [
+    {
+      "id": "chapter-select-beyond-the-wall",
+      "label": "Replay Beyond the Wall through Chapter Select",
+      "conditions": [
+        { "fact": "beyond-the-wall-selectable", "equals": true },
+        { "fact": "separate-story-complete-return-save-confirmed", "equals": true }
+      ],
+      "support": ["ps5-note-to-brother-chapter-replay"]
+    }
+  ],
+  "support": [
+    {
+      "id": "ps5-note-to-brother-chapter-replay",
+      "release": "the-last-of-us-part-i-ps5",
+      "decision": "recover-note-to-brother",
+      "route": "chapter-select-beyond-the-wall",
+      "conditions": [
+        { "fact": "beyond-the-wall-selectable", "equals": true },
+        { "fact": "separate-story-complete-return-save-confirmed", "equals": true }
+      ],
+      "status": "written-source-support",
+      "references": ["playstation-ps5-edition", "naughty-dog-chapter-select", "powerpyx-ps5-replay", "dayngls-artifact-and-save"]
+    }
+  ],
+  "sources": {
+    "playstation-ps5-edition": {
+      "url": "https://www.playstation.com/en-us/games/the-last-of-us-part-i/",
+      "section": "PS5 remake identity",
+      "use": "human-reference-only: edition identity"
+    },
+    "naughty-dog-chapter-select": {
+      "url": "https://feedback.naughtydog.com/hc/en-us/articles/14785635227668-The-Last-of-Us-Part-I-Patch-1-003-000",
+      "section": "PS5 patch notes: Accessibility",
+      "use": "human-reference-only: Chapter Select exists"
+    },
+    "powerpyx-ps5-replay": {
+      "url": "https://www.powerpyx.com/the-last-of-us-ps5-remake-collectibles-guide/",
+      "section": "Introductory replay and save notes; Beyond the Wall artifact listing",
+      "use": "human-reference-only: artifact placement and replay behavior"
+    },
+    "dayngls-artifact-and-save": {
+      "url": "https://daynglsgameguides.com/2022/08/31/the-last-of-us-part-1-trophy-guide/",
+      "section": "Collectibles Walkthrough: replay and backup; Beyond The Wall artifact listing",
+      "use": "human-reference-only: corroborates artifact placement and save precaution"
+    }
+  }
+}

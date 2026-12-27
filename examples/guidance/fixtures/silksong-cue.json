@@ -1,0 +1,11 @@
+{
+  "releaseId": "hollow-knight-silksong-ps5",
+  "decisionId": "gate-01",
+  "routeId": "warning-01",
+  "packRevision": "ps5-silksong-gate-preview-1",
+  "triggerFact": "at-checked-choice",
+  "encounterLabel": "Grand Mother Silk",
+  "actionLabels": ["Bind", "Needolin"],
+  "extraProtectedTerms": ["Citadel", "Act 3", "Snared Silk", "Weaver Queen", "Twisted Child", "Silk and Soul"],
+  "wholeWordActionLabelIndexes": [0]
+}

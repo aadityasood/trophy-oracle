@@ -83,6 +83,10 @@ npm test
 npm run build
 ```
 
+### Standalone offline example
+
+See [Offline guidance examples](examples/guidance/README.md) for a separate Node.js example that runs outside the web app; the app does not load or depend on it.
+
 ## Technology
 
 - React 19 and TypeScript

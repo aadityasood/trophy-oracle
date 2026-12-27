@@ -1,0 +1,16 @@
+{
+  "status": "draft",
+  "kind": "illustrative-authored-draft",
+  "releaseId": "hollow-knight-silksong-ps5",
+  "decisionId": "act-2-phantom-entry-recovery",
+  "route": {
+    "id": "return-for-last-judge",
+    "label": "Return for the Last Judge encounter during Act 2 after the Phantom entry.",
+    "conditions": [
+      { "fact": "act-2-confirmed", "equals": true },
+      { "fact": "phantom-entry-confirmed", "equals": true },
+      { "fact": "grand-gate-open", "equals": false }
+    ],
+    "support": ["later-return"]
+  }
+}
