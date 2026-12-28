@@ -87,6 +87,8 @@ npm run build
 
 See [Offline guidance examples](examples/guidance/README.md) for a separate Node.js example that runs outside the web app; the app does not load or depend on it.
 
+See [Checklist update demo](examples/maintenance/README.md) for a separate fictional Node.js demo that compares two versions of a checklist; the app does not load or depend on it either.
+
 ## Technology
 
 - React 19 and TypeScript
