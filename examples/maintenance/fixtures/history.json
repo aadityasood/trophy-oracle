@@ -1,0 +1,285 @@
+{
+  "notice": "Synthetic observations and requests. Order values are simulated steps, not dates.",
+  "scopes": [
+    {
+      "id": "ivy-harbor",
+      "gameId": "paper-harbor",
+      "platform": "demo-console",
+      "listId": "harbor-list",
+      "profileId": "ivy"
+    }
+  ],
+  "runs": [
+    { "id": "run-a", "scopeId": "ivy-harbor", "label": "run A", "modeId": "standard" },
+    { "id": "run-b", "scopeId": "ivy-harbor", "label": "run B", "modeId": "standard" },
+    { "id": "run-c", "scopeId": "ivy-harbor", "label": "run C", "modeId": "challenge" }
+  ],
+  "observations": [
+    {
+      "id": "obs-mallet-plain",
+      "scopeId": "ivy-harbor",
+      "runId": "run-a",
+      "modeId": "standard",
+      "revisionId": "v1",
+      "objectiveId": "workshop",
+      "event": "acquired",
+      "state": "reported",
+      "timing": { "basis": "event", "at": 10 },
+      "candidates": [{ "ref": "mallet-plain", "occurrence": "yard-bench" }]
+    },
+    {
+      "id": "obs-mallet-tempered",
+      "scopeId": "ivy-harbor",
+      "runId": "run-a",
+      "modeId": "standard",
+      "revisionId": "v1",
+      "objectiveId": "workshop",
+      "event": "upgraded",
+      "state": "reported",
+      "timing": { "basis": "event", "at": 14 },
+      "candidates": [{ "ref": "mallet-tempered", "occurrence": "yard-bench" }]
+    },
+    {
+      "id": "obs-heron",
+      "scopeId": "ivy-harbor",
+      "runId": "run-a",
+      "modeId": "standard",
+      "revisionId": "v1",
+      "objectiveId": "insignia",
+      "event": "acquired",
+      "state": "reported",
+      "timing": { "basis": "event", "at": 16 },
+      "candidates": [{ "ref": "heron-plain", "occurrence": "heron-gate" }]
+    },
+    {
+      "id": "obs-moth-plain",
+      "scopeId": "ivy-harbor",
+      "runId": "run-a",
+      "modeId": "standard",
+      "revisionId": "v2",
+      "objectiveId": "insignia",
+      "event": "acquired",
+      "state": "reported",
+      "timing": { "basis": "live", "capturedAt": 40 },
+      "candidates": [{ "ref": "moth-plain", "occurrence": "moth-lamp" }]
+    },
+    {
+      "id": "obs-moth-gilded",
+      "scopeId": "ivy-harbor",
+      "runId": "run-a",
+      "modeId": "standard",
+      "revisionId": "v2",
+      "objectiveId": "insignia",
+      "event": "evolved",
+      "state": "reported",
+      "timing": { "basis": "live", "capturedAt": 44 },
+      "candidates": [{ "ref": "moth-gilded", "occurrence": "moth-lamp" }]
+    },
+    {
+      "id": "obs-tide-purchase",
+      "scopeId": "ivy-harbor",
+      "runId": "run-a",
+      "modeId": "standard",
+      "revisionId": "v2",
+      "objectiveId": "atlas",
+      "event": "purchased",
+      "state": "reported",
+      "timing": { "basis": "event", "at": 46 },
+      "candidates": [{ "ref": "tide-pack", "occurrence": "tide-stall" }]
+    },
+    {
+      "id": "obs-fern",
+      "scopeId": "ivy-harbor",
+      "runId": "run-a",
+      "modeId": "standard",
+      "revisionId": "v1",
+      "objectiveId": "journal",
+      "event": "completed",
+      "state": "reported",
+      "timing": { "basis": "event", "at": 20 },
+      "candidates": [{ "ref": "fern-entry", "occurrence": "fern-hollow" }]
+    },
+    {
+      "id": "obs-gull",
+      "scopeId": "ivy-harbor",
+      "runId": "run-a",
+      "modeId": "standard",
+      "revisionId": "v1",
+      "objectiveId": "journal",
+      "event": "sighted",
+      "state": "reported",
+      "timing": { "basis": "event", "at": 21 },
+      "candidates": [{ "ref": "gull-entry", "occurrence": "gull-cliff" }]
+    },
+    {
+      "id": "obs-comet",
+      "scopeId": "ivy-harbor",
+      "runId": "run-a",
+      "modeId": "standard",
+      "revisionId": "v2",
+      "objectiveId": "journal",
+      "event": "completed",
+      "state": "reported",
+      "timing": { "basis": "live", "capturedAt": 48 },
+      "candidates": [{ "ref": "comet-entry", "occurrence": "comet-ridge" }]
+    },
+    {
+      "id": "obs-ember",
+      "scopeId": "ivy-harbor",
+      "runId": "run-a",
+      "modeId": "standard",
+      "revisionId": "v2",
+      "objectiveId": "journal",
+      "event": "completed",
+      "state": "unchecked",
+      "timing": { "basis": "live", "capturedAt": 48 },
+      "candidates": [{ "ref": "ember-entry", "occurrence": "ember-kiln" }]
+    },
+    {
+      "id": "obs-storm",
+      "scopeId": "ivy-harbor",
+      "runId": "run-c",
+      "modeId": "challenge",
+      "revisionId": "v1",
+      "objectiveId": "journal",
+      "event": "completed",
+      "state": "reported",
+      "timing": { "basis": "event", "at": 30 },
+      "candidates": [{ "ref": "storm-entry", "occurrence": "storm-mast" }]
+    }
+  ],
+  "counts": [
+    {
+      "id": "count-workshop",
+      "scopeId": "ivy-harbor",
+      "runId": "run-a",
+      "modeId": "standard",
+      "revisionId": "v1",
+      "objectiveId": "workshop",
+      "unit": "tool slot",
+      "certainty": "exact",
+      "count": 2,
+      "outOf": 3
+    },
+    {
+      "id": "count-journal-standard",
+      "scopeId": "ivy-harbor",
+      "runId": "run-a",
+      "modeId": "standard",
+      "revisionId": "v1",
+      "objectiveId": "journal",
+      "unit": "journal page",
+      "certainty": "at-least",
+      "count": 1,
+      "outOf": 3
+    },
+    {
+      "id": "count-journal-challenge",
+      "scopeId": "ivy-harbor",
+      "runId": "run-c",
+      "modeId": "challenge",
+      "revisionId": "v1",
+      "objectiveId": "journal",
+      "unit": "journal page",
+      "certainty": "estimated",
+      "count": 2,
+      "outOf": 4
+    }
+  ],
+  "statusReports": [
+    {
+      "id": "report-workshop-award",
+      "scopeId": "ivy-harbor",
+      "runId": null,
+      "revisionId": "v1",
+      "objectiveId": "workshop",
+      "targetId": "workshop-award",
+      "state": "reported",
+      "timing": { "basis": "live", "capturedAt": 25 }
+    },
+    {
+      "id": "report-journal-token",
+      "scopeId": "ivy-harbor",
+      "runId": "run-a",
+      "revisionId": "v1",
+      "objectiveId": "journal",
+      "targetId": "journal-token",
+      "state": "reported",
+      "timing": { "basis": "event", "at": 22 }
+    }
+  ],
+  "requests": [
+    {
+      "id": "workshop-run-a",
+      "gameId": "paper-harbor",
+      "platform": "demo-console",
+      "listId": "harbor-list",
+      "profileId": "ivy",
+      "runId": "run-a",
+      "modeId": "standard",
+      "objectiveId": "workshop",
+      "fromRevisionId": "v1",
+      "toRevisionId": "v2"
+    },
+    {
+      "id": "workshop-run-b",
+      "gameId": "paper-harbor",
+      "platform": "demo-console",
+      "listId": "harbor-list",
+      "profileId": "ivy",
+      "runId": "run-b",
+      "modeId": "standard",
+      "objectiveId": "workshop",
+      "fromRevisionId": "v1",
+      "toRevisionId": "v2"
+    },
+    {
+      "id": "insignia-run-a",
+      "gameId": "paper-harbor",
+      "platform": "demo-console",
+      "listId": "harbor-list",
+      "profileId": "ivy",
+      "runId": "run-a",
+      "modeId": "standard",
+      "objectiveId": "insignia",
+      "fromRevisionId": "v1",
+      "toRevisionId": "v2"
+    },
+    {
+      "id": "atlas-run-a",
+      "gameId": "paper-harbor",
+      "platform": "demo-console",
+      "listId": "harbor-list",
+      "profileId": "ivy",
+      "runId": "run-a",
+      "modeId": "standard",
+      "objectiveId": "atlas",
+      "fromRevisionId": "v1",
+      "toRevisionId": "v2"
+    },
+    {
+      "id": "journal-standard",
+      "gameId": "paper-harbor",
+      "platform": "demo-console",
+      "listId": "harbor-list",
+      "profileId": "ivy",
+      "runId": "run-a",
+      "modeId": "standard",
+      "objectiveId": "journal",
+      "fromRevisionId": "v1",
+      "toRevisionId": "v2"
+    },
+    {
+      "id": "journal-challenge",
+      "gameId": "paper-harbor",
+      "platform": "demo-console",
+      "listId": "harbor-list",
+      "profileId": "ivy",
+      "runId": "run-c",
+      "modeId": "challenge",
+      "objectiveId": "journal",
+      "fromRevisionId": "v1",
+      "toRevisionId": "v2"
+    }
+  ]
+}

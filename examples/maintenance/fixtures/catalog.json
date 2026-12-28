@@ -1,0 +1,394 @@
+{
+  "notice": "Fictional game, lists and sources. Nothing here describes a real release.",
+  "game": { "id": "paper-harbor", "title": "Paper Harbor" },
+  "platform": "demo-console",
+  "listId": "harbor-list",
+  "modes": ["standard", "challenge"],
+  "events": [
+    "acquired",
+    "upgrade-pending",
+    "upgraded",
+    "evolved",
+    "purchased",
+    "flag-recorded",
+    "sighted",
+    "completed"
+  ],
+  "sources": [
+    { "id": "first-ledger", "label": "First ledger", "availability": "available", "review": "accepted" },
+    { "id": "workshop-notice", "label": "Workshop notice", "availability": "available", "review": "accepted" },
+    { "id": "insignia-notice", "label": "Insignia notice", "availability": "available", "review": "accepted" },
+    { "id": "tide-listing", "label": "Tide listing", "availability": "available", "review": "accepted" },
+    { "id": "tide-objection", "label": "Tide objection", "availability": "available", "review": "accepted" },
+    { "id": "atlas-scope-note", "label": "Atlas scope note", "availability": "available", "review": "accepted" },
+    { "id": "field-notes", "label": "Field notes", "availability": "available", "review": "accepted" },
+    { "id": "journal-scope-note", "label": "Journal scope note", "availability": "available", "review": "accepted" }
+  ],
+  "pairs": [{ "fromRevisionId": "v1", "toRevisionId": "v2" }],
+  "revisions": [
+    {
+      "id": "v1",
+      "objectives": [
+        {
+          "id": "workshop",
+          "label": "Workshop tools",
+          "unit": "tool slot",
+          "modes": ["standard"],
+          "targets": [{ "id": "workshop-award", "kind": "award", "label": "Workshop award" }],
+          "entries": [
+            {
+              "id": "tool-mallet",
+              "label": "Mallet",
+              "unit": "tool slot",
+              "modes": ["standard"],
+              "occurrences": ["yard-bench"],
+              "forms": [
+                { "id": "mallet-plain", "aliases": ["starter-mallet"], "qualifyingEvents": ["acquired"] },
+                { "id": "mallet-tempered", "aliases": [], "qualifyingEvents": ["upgraded"] }
+              ],
+              "claims": [{ "id": "mallet-in", "stance": "include", "sourceIds": ["first-ledger"] }]
+            },
+            {
+              "id": "tool-saw",
+              "label": "Tenon saw",
+              "unit": "tool slot",
+              "modes": ["standard"],
+              "occurrences": ["loft-rack"],
+              "forms": [{ "id": "saw-plain", "aliases": [], "qualifyingEvents": ["acquired"] }],
+              "claims": [{ "id": "saw-in", "stance": "include", "sourceIds": ["first-ledger"] }]
+            },
+            {
+              "id": "tool-plane",
+              "label": "Block plane",
+              "unit": "tool slot",
+              "modes": ["standard"],
+              "occurrences": ["quay-crate"],
+              "forms": [{ "id": "plane-plain", "aliases": [], "qualifyingEvents": ["acquired"] }],
+              "claims": [{ "id": "plane-in", "stance": "include", "sourceIds": ["first-ledger"] }]
+            }
+          ]
+        },
+        {
+          "id": "insignia",
+          "label": "Insignia",
+          "unit": "emblem slot",
+          "modes": ["standard"],
+          "targets": [{ "id": "insignia-award", "kind": "award", "label": "Insignia award" }],
+          "entries": [
+            {
+              "id": "emblem-heron",
+              "label": "Heron emblem",
+              "unit": "emblem slot",
+              "modes": ["standard"],
+              "occurrences": ["heron-gate"],
+              "forms": [{ "id": "heron-plain", "aliases": [], "qualifyingEvents": ["acquired"] }],
+              "claims": [{ "id": "heron-in", "stance": "include", "sourceIds": ["first-ledger"] }]
+            },
+            {
+              "id": "emblem-otter",
+              "label": "Otter emblem",
+              "unit": "emblem slot",
+              "modes": ["standard"],
+              "occurrences": ["otter-weir"],
+              "forms": [{ "id": "otter-plain", "aliases": [], "qualifyingEvents": ["acquired"] }],
+              "claims": [{ "id": "otter-in", "stance": "include", "sourceIds": ["first-ledger"] }]
+            }
+          ]
+        },
+        {
+          "id": "atlas",
+          "label": "Atlas",
+          "unit": "chart flag",
+          "modes": ["standard"],
+          "targets": [{ "id": "atlas-award", "kind": "award", "label": "Atlas award" }],
+          "entries": [
+            {
+              "id": "chart-coast",
+              "label": "Coast chart",
+              "unit": "chart flag",
+              "modes": ["standard"],
+              "occurrences": ["coast-desk"],
+              "forms": [{ "id": "coast-sheet", "aliases": [], "qualifyingEvents": ["flag-recorded"] }],
+              "claims": [{ "id": "coast-in", "stance": "include", "sourceIds": ["first-ledger"] }]
+            },
+            {
+              "id": "chart-reef",
+              "label": "Reef chart",
+              "unit": "chart flag",
+              "modes": ["standard"],
+              "occurrences": ["reef-desk"],
+              "forms": [{ "id": "reef-sheet", "aliases": [], "qualifyingEvents": ["flag-recorded"] }],
+              "claims": [{ "id": "reef-in", "stance": "include", "sourceIds": ["first-ledger"] }]
+            }
+          ]
+        },
+        {
+          "id": "journal",
+          "label": "Field journal",
+          "unit": "journal page",
+          "modes": ["standard", "challenge"],
+          "targets": [
+            { "id": "journal-mark", "kind": "completion", "label": "Manual completion mark" },
+            { "id": "journal-token", "kind": "reward", "label": "Retained token" },
+            { "id": "journal-award", "kind": "award", "label": "Journal award" }
+          ],
+          "entries": [
+            {
+              "id": "page-fern",
+              "label": "Fern page",
+              "unit": "journal page",
+              "modes": ["standard", "challenge"],
+              "occurrences": ["fern-hollow"],
+              "forms": [{ "id": "fern-entry", "aliases": [], "qualifyingEvents": ["completed"] }],
+              "claims": [{ "id": "fern-in", "stance": "include", "sourceIds": ["first-ledger"] }]
+            },
+            {
+              "id": "page-gull",
+              "label": "Gull page",
+              "unit": "journal page",
+              "modes": ["standard", "challenge"],
+              "occurrences": ["gull-cliff"],
+              "forms": [{ "id": "gull-entry", "aliases": [], "qualifyingEvents": ["completed"] }],
+              "claims": [{ "id": "gull-in", "stance": "include", "sourceIds": ["first-ledger"] }]
+            },
+            {
+              "id": "page-tarn",
+              "label": "Tarn page",
+              "unit": "journal page",
+              "modes": ["standard", "challenge"],
+              "occurrences": ["tarn-shore"],
+              "forms": [{ "id": "tarn-entry", "aliases": [], "qualifyingEvents": ["completed"] }],
+              "claims": [{ "id": "tarn-in", "stance": "include", "sourceIds": ["first-ledger"] }]
+            },
+            {
+              "id": "page-storm",
+              "label": "Storm page",
+              "unit": "journal page",
+              "modes": ["challenge"],
+              "occurrences": ["storm-mast"],
+              "forms": [{ "id": "storm-entry", "aliases": [], "qualifyingEvents": ["completed"] }],
+              "claims": [{ "id": "storm-in", "stance": "include", "sourceIds": ["first-ledger"] }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v2",
+      "objectives": [
+        {
+          "id": "workshop",
+          "label": "Workshop tools",
+          "unit": "tool slot",
+          "modes": ["standard"],
+          "targets": [{ "id": "workshop-award", "kind": "award", "label": "Workshop award" }],
+          "entries": [
+            {
+              "id": "tool-mallet",
+              "label": "Mallet",
+              "unit": "tool slot",
+              "modes": ["standard"],
+              "occurrences": ["yard-bench"],
+              "forms": [
+                { "id": "mallet-plain", "aliases": ["starter-mallet"], "qualifyingEvents": ["acquired"] },
+                { "id": "mallet-tempered", "aliases": [], "qualifyingEvents": ["upgraded"] }
+              ],
+              "claims": [{ "id": "mallet-in", "stance": "include", "sourceIds": ["first-ledger"] }]
+            },
+            {
+              "id": "tool-saw",
+              "label": "Tenon saw",
+              "unit": "tool slot",
+              "modes": ["standard"],
+              "occurrences": ["loft-rack"],
+              "forms": [{ "id": "saw-plain", "aliases": [], "qualifyingEvents": ["acquired"] }],
+              "claims": [{ "id": "saw-in", "stance": "include", "sourceIds": ["first-ledger"] }]
+            },
+            {
+              "id": "tool-plane",
+              "label": "Block plane",
+              "unit": "tool slot",
+              "modes": ["standard"],
+              "occurrences": ["quay-crate"],
+              "forms": [{ "id": "plane-plain", "aliases": [], "qualifyingEvents": ["acquired"] }],
+              "claims": [{ "id": "plane-in", "stance": "include", "sourceIds": ["first-ledger"] }]
+            },
+            {
+              "id": "tool-lathe",
+              "label": "Treadle lathe",
+              "unit": "tool slot",
+              "modes": ["standard"],
+              "occurrences": ["mill-floor"],
+              "forms": [{ "id": "lathe-plain", "aliases": [], "qualifyingEvents": ["acquired"] }],
+              "claims": [{ "id": "lathe-in", "stance": "include", "sourceIds": ["workshop-notice"] }]
+            }
+          ]
+        },
+        {
+          "id": "insignia",
+          "label": "Insignia",
+          "unit": "emblem slot",
+          "modes": ["standard"],
+          "targets": [{ "id": "insignia-award", "kind": "award", "label": "Insignia award" }],
+          "entries": [
+            {
+              "id": "emblem-heron",
+              "label": "Heron emblem",
+              "unit": "emblem slot",
+              "modes": ["standard"],
+              "occurrences": ["heron-gate"],
+              "forms": [{ "id": "heron-plain", "aliases": [], "qualifyingEvents": ["acquired"] }],
+              "claims": [{ "id": "heron-in", "stance": "include", "sourceIds": ["first-ledger"] }]
+            },
+            {
+              "id": "emblem-otter",
+              "label": "Otter emblem",
+              "unit": "emblem slot",
+              "modes": ["standard"],
+              "occurrences": ["otter-weir"],
+              "forms": [{ "id": "otter-plain", "aliases": [], "qualifyingEvents": ["acquired"] }],
+              "claims": [{ "id": "otter-in", "stance": "include", "sourceIds": ["first-ledger"] }]
+            },
+            {
+              "id": "emblem-moth",
+              "label": "Moth emblem",
+              "unit": "emblem slot",
+              "modes": ["standard"],
+              "occurrences": ["moth-lamp"],
+              "forms": [
+                { "id": "moth-plain", "aliases": [], "qualifyingEvents": ["acquired"] },
+                { "id": "moth-gilded", "aliases": [], "qualifyingEvents": ["evolved"] }
+              ],
+              "claims": [{ "id": "moth-in", "stance": "include", "sourceIds": ["insignia-notice"] }]
+            }
+          ]
+        },
+        {
+          "id": "atlas",
+          "label": "Atlas",
+          "unit": "chart flag",
+          "modes": ["standard"],
+          "targets": [{ "id": "atlas-award", "kind": "award", "label": "Atlas award" }],
+          "entries": [
+            {
+              "id": "chart-coast",
+              "label": "Coast chart",
+              "unit": "chart flag",
+              "modes": ["standard"],
+              "occurrences": ["coast-desk"],
+              "forms": [{ "id": "coast-sheet", "aliases": [], "qualifyingEvents": ["flag-recorded"] }],
+              "claims": [{ "id": "coast-in", "stance": "include", "sourceIds": ["first-ledger"] }]
+            },
+            {
+              "id": "chart-reef",
+              "label": "Reef chart",
+              "unit": "chart flag",
+              "modes": ["standard"],
+              "occurrences": ["reef-desk"],
+              "forms": [{ "id": "reef-sheet", "aliases": [], "qualifyingEvents": ["flag-recorded"] }],
+              "claims": [{ "id": "reef-in", "stance": "include", "sourceIds": ["first-ledger"] }]
+            },
+            {
+              "id": "bundle-tide",
+              "label": "Tide bundle",
+              "unit": "bundle",
+              "modes": ["standard"],
+              "occurrences": ["tide-stall"],
+              "forms": [{ "id": "tide-pack", "aliases": [], "qualifyingEvents": ["flag-recorded"] }],
+              "dispute": "open",
+              "claims": [
+                { "id": "tide-in", "stance": "include", "sourceIds": ["tide-listing"] },
+                { "id": "tide-out", "stance": "exclude", "sourceIds": ["tide-objection"] }
+              ]
+            },
+            {
+              "id": "souvenir-map",
+              "label": "Souvenir map",
+              "unit": "chart flag",
+              "modes": ["standard"],
+              "occurrences": ["gift-stall"],
+              "forms": [{ "id": "souvenir-print", "aliases": [], "qualifyingEvents": ["flag-recorded"] }],
+              "claims": [{ "id": "souvenir-out", "stance": "exclude", "sourceIds": ["atlas-scope-note"] }]
+            }
+          ]
+        },
+        {
+          "id": "journal",
+          "label": "Field journal",
+          "unit": "journal page",
+          "modes": ["standard", "challenge"],
+          "targets": [
+            { "id": "journal-mark", "kind": "completion", "label": "Manual completion mark" },
+            { "id": "journal-token", "kind": "reward", "label": "Retained token" },
+            { "id": "journal-award", "kind": "award", "label": "Journal award" }
+          ],
+          "entries": [
+            {
+              "id": "page-fern",
+              "label": "Fern page",
+              "unit": "journal page",
+              "modes": ["standard", "challenge"],
+              "occurrences": ["fern-hollow"],
+              "forms": [{ "id": "fern-entry", "aliases": [], "qualifyingEvents": ["completed"] }],
+              "claims": [{ "id": "fern-in", "stance": "include", "sourceIds": ["first-ledger"] }]
+            },
+            {
+              "id": "page-gull",
+              "label": "Gull page",
+              "unit": "journal page",
+              "modes": ["standard", "challenge"],
+              "occurrences": ["gull-cliff"],
+              "forms": [{ "id": "gull-entry", "aliases": [], "qualifyingEvents": ["completed"] }],
+              "claims": [{ "id": "gull-in", "stance": "include", "sourceIds": ["first-ledger"] }]
+            },
+            {
+              "id": "page-tarn",
+              "label": "Tarn page",
+              "unit": "journal page",
+              "modes": ["standard", "challenge"],
+              "occurrences": ["tarn-shore"],
+              "forms": [{ "id": "tarn-entry", "aliases": [], "qualifyingEvents": ["completed"] }],
+              "claims": [{ "id": "tarn-in", "stance": "include", "sourceIds": ["first-ledger"] }]
+            },
+            {
+              "id": "page-storm",
+              "label": "Storm page",
+              "unit": "journal page",
+              "modes": ["challenge"],
+              "occurrences": ["storm-mast"],
+              "forms": [{ "id": "storm-entry", "aliases": [], "qualifyingEvents": ["completed"] }],
+              "claims": [{ "id": "storm-in", "stance": "include", "sourceIds": ["first-ledger"] }]
+            },
+            {
+              "id": "page-comet",
+              "label": "Comet page",
+              "unit": "journal page",
+              "modes": ["standard", "challenge"],
+              "occurrences": ["comet-ridge"],
+              "forms": [{ "id": "comet-entry", "aliases": [], "qualifyingEvents": ["completed"] }],
+              "claims": [{ "id": "comet-in", "stance": "include", "sourceIds": ["field-notes"] }]
+            },
+            {
+              "id": "page-ember",
+              "label": "Ember page",
+              "unit": "journal page",
+              "modes": ["standard", "challenge"],
+              "occurrences": ["ember-kiln"],
+              "forms": [{ "id": "ember-entry", "aliases": [], "qualifyingEvents": ["completed"] }],
+              "claims": [{ "id": "ember-in", "stance": "include", "sourceIds": ["field-notes"] }]
+            },
+            {
+              "id": "page-doodle",
+              "label": "Optional doodle page",
+              "unit": "journal page",
+              "modes": ["standard", "challenge"],
+              "occurrences": ["doodle-desk"],
+              "forms": [{ "id": "doodle-entry", "aliases": [], "qualifyingEvents": ["completed"] }],
+              "claims": [{ "id": "doodle-out", "stance": "exclude", "sourceIds": ["journal-scope-note"] }]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
